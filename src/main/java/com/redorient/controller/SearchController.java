@@ -17,8 +17,8 @@ import java.util.Map;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/search")
-@CrossOrigin(origins = "*") // 允许跨域访问
+@RequestMapping("/api/search")
+@CrossOrigin(origins = "*", allowedHeaders = "*", allowCredentials = "false") // 允许跨域访问
 public class SearchController {
     
     @Autowired

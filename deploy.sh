@@ -67,8 +67,8 @@ case $choice in
         
         # 启动容器
         docker run -d --name redorient-backend \
-            -p 8080:8080 \
-            -e SPRING_PROFILES_ACTIVE=docker \
+            -p 3002:3002 \
+            --network host \
             redorient-be:latest
             
         sleep 5
@@ -79,11 +79,12 @@ case $choice in
         attempt=0
         
         while [ $attempt -lt $max_attempts ]; do
-            if curl -f http://localhost:8080/actuator/health &>/dev/null; then
+            if curl -f http://localhost:3002/actuator/health &>/dev/null; then
                 print_message "✅ 后端服务启动成功"
-                echo "🌐 服务地址: http://localhost:8080"
-                echo "🔍 搜索接口: http://localhost:8080/api/search?keyword=hello"
-                echo "💚 健康检查: http://localhost:8080/actuator/health"
+                echo "🌐 服务地址: http://localhost:3002"
+                echo "🤖 MCP Server: http://localhost:3002/mcp"
+                echo "🔍 API 接口: http://localhost:3002/api/search?keyword=hello"
+                echo "💚 健康检查: http://localhost:3002/actuator/health"
                 exit 0
             fi
             
